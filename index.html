@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>멍멍하우스 | 강아지 유치원 & 호텔</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fff8ef;
+      --peach: #ffd9b8;
+      --orange: #f08a3c;
+      --brown: #5a3a22;
+      --ink: #2e2219;
+      --muted: #7d6a5c;
+      --white: #ffffff;
+      --radius: 22px;
+      --shadow: 0 12px 30px rgba(90, 58, 34, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo { font-family: "Jua", sans-serif; font-weight: 400; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: 0 auto; }
+
+    /* NAV */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 248, 239, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(90, 58, 34, 0.08);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { font-size: 1.7rem; color: var(--brown); }
+    .logo span { color: var(--orange); }
+    .menu { display: flex; gap: 28px; list-style: none; font-weight: 500; }
+    .menu a:hover { color: var(--orange); }
+    .btn {
+      display: inline-block; padding: 12px 26px; border-radius: 999px;
+      background: var(--orange); color: var(--white); font-weight: 700;
+      border: none; cursor: pointer; font-size: 1rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(240, 138, 60, .35); }
+    .btn.ghost { background: transparent; color: var(--brown); border: 2px solid var(--brown); }
+
+    /* HERO */
+    .hero { padding: 80px 0 100px; }
+    .hero .container { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; }
+    .badge {
+      display: inline-block; background: var(--peach); color: var(--brown);
+      padding: 6px 14px; border-radius: 999px; font-size: .9rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.2; color: var(--brown); }
+    .hero h1 em { font-style: normal; color: var(--orange); }
+    .hero p { margin: 20px 0 32px; color: var(--muted); font-size: 1.1rem; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .stats { display: flex; gap: 36px; margin-top: 44px; }
+    .stats strong { display: block; font-family: "Jua"; font-size: 2rem; color: var(--brown); }
+    .stats span { color: var(--muted); font-size: .9rem; }
+
+    .hero-art { position: relative; aspect-ratio: 1; }
+    .blob {
+      position: absolute; inset: 0;
+      background: var(--peach);
+      border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%;
+      animation: morph 9s ease-in-out infinite;
+    }
+    @keyframes morph {
+      50% { border-radius: 42% 58% 45% 55% / 55% 45% 55% 45%; }
+    }
+    .dog-svg { position: absolute; inset: 8%; width: 84%; height: 84%; }
+    .float-card {
+      position: absolute; background: var(--white); border-radius: 16px;
+      padding: 12px 16px; box-shadow: var(--shadow); font-weight: 700; font-size: .95rem;
+      animation: bob 4s ease-in-out infinite;
+    }
+    .float-card.one { top: 8%; left: -6%; }
+    .float-card.two { bottom: 10%; right: -4%; animation-delay: 1.5s; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+
+    /* SECTIONS */
+    section { padding: 90px 0; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 54px; }
+    .section-head h2 { font-size: 2.4rem; color: var(--brown); }
+    .section-head p { color: var(--muted); margin-top: 10px; }
+
+    .services { background: var(--white); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .card {
+      background: var(--cream); border-radius: var(--radius); padding: 34px 28px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .card .icon {
+      width: 64px; height: 64px; border-radius: 18px; background: var(--peach);
+      display: grid; place-items: center; font-size: 2rem; margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.5rem; color: var(--brown); margin-bottom: 8px; }
+    .card p { color: var(--muted); }
+
+    /* GALLERY */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .pup {
+      border-radius: var(--radius); aspect-ratio: 3/4; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 18px; color: var(--white); position: relative; overflow: hidden;
+    }
+    .pup .emoji { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); font-size: 5.5rem; transition: transform .3s; }
+    .pup:hover .emoji { transform: translate(-50%, -60%) rotate(-8deg) scale(1.1); }
+    .pup strong { font-family: "Jua"; font-size: 1.4rem; }
+    .pup span { font-size: .85rem; opacity: .9; }
+    .p1 { background: linear-gradient(160deg, #f6b47b, #e07b35); }
+    .p2 { background: linear-gradient(160deg, #a9c8a0, #5f8f57); }
+    .p3 { background: linear-gradient(160deg, #9cb8de, #4d74a8); }
+    .p4 { background: linear-gradient(160deg, #d9a6c6, #a2578a); }
+
+    /* REVIEWS */
+    .reviews { background: var(--brown); color: var(--cream); }
+    .reviews .section-head h2 { color: var(--cream); }
+    .reviews .section-head p { color: #d9c4b2; }
+    .review { background: rgba(255,255,255,.07); border-radius: var(--radius); padding: 30px; }
+    .stars { color: #ffc768; letter-spacing: 3px; margin-bottom: 12px; }
+    .review p { color: #f1e3d6; }
+    .who { margin-top: 18px; display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .who .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--peach); display: grid; place-items: center; font-size: 1.3rem; }
+
+    /* PRICING */
+    .price-card { background: var(--white); border-radius: var(--radius); padding: 38px 30px; text-align: center; box-shadow: var(--shadow); position: relative; }
+    .price-card.best { border: 3px solid var(--orange); transform: scale(1.04); }
+    .price-card .tag { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--orange); color: var(--white); padding: 4px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .price-card h3 { font-size: 1.5rem; color: var(--brown); }
+    .price { font-family: "Jua"; font-size: 2.6rem; color: var(--orange); margin: 12px 0; }
+    .price small { font-size: 1rem; color: var(--muted); }
+    .price-card ul { list-style: none; margin: 20px 0 28px; color: var(--muted); }
+    .price-card li { padding: 6px 0; }
+    .price-card li::before { content: "🐾 "; }
+
+    /* CTA */
+    .cta { padding-top: 40px; }
+    .cta-box {
+      background: var(--orange); color: var(--white); border-radius: 32px; padding: 56px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    }
+    .cta-box h2 { font-size: 2.4rem; line-height: 1.25; }
+    .cta-box p { margin-top: 10px; opacity: .92; }
+    form { display: grid; gap: 12px; }
+    input, select {
+      padding: 14px 18px; border-radius: 14px; border: none; font-size: 1rem; font-family: inherit;
+    }
+    form .btn { background: var(--brown); }
+    .done { display: none; background: rgba(255,255,255,.18); padding: 14px; border-radius: 14px; font-weight: 700; text-align: center; }
+
+    footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero .container, .cta-box { grid-template-columns: 1fr; }
+      .hero-art { max-width: 420px; margin: 0 auto; width: 100%; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .price-card.best { transform: none; }
+      .menu { display: none; }
+      .cta-box { padding: 36px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a href="#" class="logo">멍멍<span>하우스</span> 🐶</a>
+      <ul class="menu">
+        <li><a href="#services">서비스</a></li>
+        <li><a href="#friends">친구들</a></li>
+        <li><a href="#reviews">후기</a></li>
+        <li><a href="#pricing">요금</a></li>
+      </ul>
+      <a href="#reserve" class="btn">예약하기</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="badge">🐾 우리 동네 강아지 유치원</span>
+        <h1>보호자가 없는 시간도<br /><em>행복한 하루</em>가 되도록</h1>
+        <p>전문 훈련사와 함께하는 놀이, 산책, 사회화 교육까지.<br />멍멍하우스에서 우리 아이의 하루를 꼬리 흔드는 시간으로 채워 드려요.</p>
+        <div class="hero-actions">
+          <a href="#reserve" class="btn">무료 체험 신청</a>
+          <a href="#services" class="btn ghost">서비스 둘러보기</a>
+        </div>
+        <div class="stats">
+          <div><strong>1,200+</strong><span>함께한 친구들</span></div>
+          <div><strong>4.9★</strong><span>보호자 만족도</span></div>
+          <div><strong>24h</strong><span>CCTV 실시간 확인</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="blob"></div>
+        <!-- 직접 그린 강아지 일러스트 -->
+        <svg class="dog-svg" viewBox="0 0 200 200" aria-label="웃는 강아지 일러스트">
+          <ellipse cx="55" cy="80" rx="24" ry="42" fill="#8a5a35" transform="rotate(20 55 80)" />
+          <ellipse cx="145" cy="80" rx="24" ry="42" fill="#8a5a35" transform="rotate(-20 145 80)" />
+          <circle cx="100" cy="100" r="62" fill="#e8b27c" />
+          <ellipse cx="100" cy="128" rx="38" ry="30" fill="#fbe6cf" />
+          <circle cx="76" cy="92" r="8" fill="#2e2219" />
+          <circle cx="124" cy="92" r="8" fill="#2e2219" />
+          <circle cx="79" cy="89" r="2.5" fill="#fff" />
+          <circle cx="127" cy="89" r="2.5" fill="#fff" />
+          <ellipse cx="100" cy="114" rx="11" ry="8" fill="#2e2219" />
+          <path d="M100 122 Q100 132 90 134 M100 122 Q100 132 110 134" stroke="#2e2219" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M95 135 Q100 152 105 135 Z" fill="#f07a7a" />
+          <circle cx="66" cy="114" r="7" fill="#f4a3a3" opacity=".6" />
+          <circle cx="134" cy="114" r="7" fill="#f4a3a3" opacity=".6" />
+        </svg>
+        <div class="float-card one">🦴 오늘 간식 완료!</div>
+        <div class="float-card two">📸 산책 사진 도착</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>멍멍하우스의 서비스</h2>
+        <p>아이의 성향과 나이에 맞춘 맞춤형 케어를 제공해요.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">🎾</div>
+          <h3>강아지 유치원</h3>
+          <p>또래 친구들과 어울리며 사회성을 기르고, 놀이로 에너지를 마음껏 발산해요.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏨</div>
+          <h3>펫 호텔</h3>
+          <p>여행이나 출장 중에도 안심하세요. 1:1 개별 룸과 매일 사진 리포트를 보내드려요.</p>
+        </div>
+        <div class="card">
+          <div class="icon">✂️</div>
+          <h3>그루밍 & 스파</h3>
+          <p>저자극 샴푸와 섬세한 손길로 털 관리부터 발톱 정리까지 깔끔하게.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="friends">
+    <div class="container">
+      <div class="section-head">
+        <h2>오늘의 등원 친구들</h2>
+        <p>매일 새로운 친구들이 멍멍하우스에서 즐거운 하루를 보내고 있어요.</p>
+      </div>
+      <div class="gallery">
+        <div class="pup p1"><div class="emoji">🐕</div><strong>보리</strong><span>골든 리트리버 · 3살</span></div>
+        <div class="pup p2"><div class="emoji">🐩</div><strong>콩이</strong><span>푸들 · 2살</span></div>
+        <div class="pup p3"><div class="emoji">🐶</div><strong>두부</strong><span>시바견 · 4살</span></div>
+        <div class="pup p4"><div class="emoji">🦮</div><strong>망고</strong><span>래브라도 · 1살</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <h2>보호자님들의 이야기</h2>
+        <p>믿고 맡겨주신 분들이 직접 남겨주신 후기예요.</p>
+      </div>
+      <div class="grid-3">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"분리불안이 심했던 보리가 이제는 등원 시간만 되면 현관에서 기다려요. 선생님들 정말 감사합니다!"</p>
+          <div class="who"><div class="avatar">🐕</div>보리 보호자</div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"출장 중에도 매일 사진이랑 영상이 와서 마음이 놓였어요. 호텔 룸도 깨끗하고 넓어요."</p>
+          <div class="who"><div class="avatar">🐩</div>콩이 보호자</div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"미용 후에 피부 트러블이 없었던 건 처음이에요. 꼼꼼하게 상태까지 알려주셔서 좋았습니다."</p>
+          <div class="who"><div class="avatar">🐶</div>두부 보호자</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>합리적인 요금제</h2>
+        <p>필요한 만큼만 선택하세요. 첫 방문은 하루 무료 체험!</p>
+      </div>
+      <div class="grid-3">
+        <div class="price-card">
+          <h3>하루 이용권</h3>
+          <div class="price">35,000<small>원</small></div>
+          <ul><li>종일 놀이 케어</li><li>산책 1회</li><li>사진 리포트</li></ul>
+          <a href="#reserve" class="btn ghost">선택하기</a>
+        </div>
+        <div class="price-card best">
+          <span class="tag">가장 인기</span>
+          <h3>월 정기권</h3>
+          <div class="price">490,000<small>원/월</small></div>
+          <ul><li>주 5일 등원</li><li>매일 산책 2회</li><li>기본 훈련 교육</li><li>무료 픽업 서비스</li></ul>
+          <a href="#reserve" class="btn">선택하기</a>
+        </div>
+        <div class="price-card">
+          <h3>펫 호텔 1박</h3>
+          <div class="price">55,000<small>원</small></div>
+          <ul><li>1:1 개별 룸</li><li>저녁·아침 식사</li><li>영상 리포트</li></ul>
+          <a href="#reserve" class="btn ghost">선택하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="reserve">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>지금 무료 체험을<br />신청해 보세요 🐾</h2>
+          <p>연락처를 남겨주시면 24시간 이내에 상담 전화를 드려요.</p>
+        </div>
+        <form id="reserveForm">
+          <input type="text" placeholder="보호자 이름" required />
+          <input type="tel" placeholder="연락처 (010-0000-0000)" required />
+          <input type="text" placeholder="강아지 이름" required />
+          <select required>
+            <option value="">관심 서비스 선택</option>
+            <option>강아지 유치원</option>
+            <option>펫 호텔</option>
+            <option>그루밍 & 스파</option>
+          </select>
+          <button type="submit" class="btn">체험 신청하기</button>
+          <div class="done" id="done">🎉 신청이 완료되었어요! 곧 연락드릴게요.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p class="logo" style="font-size:1.4rem; color:var(--brown); margin-bottom:6px;">멍멍<span style="color:var(--orange)">하우스</span></p>
+      <p>서울시 멍멍구 꼬리로 123 · 02-123-4567 · 매일 08:00 – 21:00</p>
+      <p>© 2026 멍멍하우스. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("reserveForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      this.querySelector("button").style.display = "none";
+      document.getElementById("done").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
